@@ -44,10 +44,12 @@ The privacy page is a copy of `PRIVACY.md` from the extension repo. Update both 
 1. **Domain.** Buy `duckey.app`. Bought through Route53, its hosted zone is created for you. Bought elsewhere, create a public hosted zone in Route53 and set the registrar's nameservers to the zone's NS records.
 2. **Stack.**
    ```sh
+   PREFIX=$(gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix)
    aws cloudformation deploy --region us-east-1 --stack-name duckey-site \
      --template-file infra/template.yml --capabilities CAPABILITY_IAM \
-     --parameter-overrides HostedZoneId=<zone id> GitHubRepo=<owner>/<repo>
+     --parameter-overrides HostedZoneId=<zone id> GitHubSubjectPrefix="$PREFIX"
    ```
+   The prefix is how GitHub names the repository in its OIDC tokens. Newer repositories use immutable subjects with numeric IDs (`repo:owner@123/name@456`), which keep trusting the right repository even after a rename.
    Certificate validation makes the first run take a few minutes.
 3. **GitHub.** Create an environment named `production` (Settings › Environments) and limit it to the `main` branch. The deploy role trusts only jobs running in that environment. Then set these repository variables from the stack outputs:
    ```sh
