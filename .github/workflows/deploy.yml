@@ -1,0 +1,74 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test routing and links
+        run: node --test "test/*.test.mjs"
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://duckey.app
+    permissions:
+      contents: read
+      id-token: write # for the AWS OIDC role
+    env:
+      BUCKET: ${{ vars.S3_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      # Three passes so each kind of file gets the right headers. --delete only
+      # touches files that match each pass's filters.
+      - name: Upload assets
+        run: |
+          aws s3 sync site "s3://$BUCKET" --delete \
+            --exclude "*.html" --exclude "*.woff2" \
+            --cache-control "public, max-age=86400"
+
+      - name: Upload fonts
+        run: |
+          aws s3 sync site "s3://$BUCKET" --delete \
+            --exclude "*" --include "*.woff2" \
+            --content-type "font/woff2" \
+            --cache-control "public, max-age=604800"
+
+      - name: Upload pages
+        run: |
+          aws s3 sync site "s3://$BUCKET" --delete \
+            --exclude "*" --include "*.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public, max-age=300, s-maxage=86400"
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" --paths "/*" \
+            --query "Invalidation.Id" --output text

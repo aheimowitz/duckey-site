@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Duckey</title>
+<meta name="description" content="How the Duckey browser extension handles your data: no analytics, no tracking, end-to-end encrypted.">
+<link rel="canonical" href="https://duckey.app/privacy/">
+<meta name="theme-color" content="#0F7A68">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-header">
+  <a class="brand" href="/" aria-label="Duckey home">
+    <img src="/assets/logo.svg" width="36" height="36" alt="">
+    Duckey
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="hide-sm" href="/#features">Features</a>
+    <a class="hide-sm" href="/github">GitHub</a>
+    <a class="btn-pill" href="/#get">Add to browser</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap prose">
+<h1>Privacy policy</h1>
+<p><em>Last updated: 2026-11-27</em></p>
+<p>This policy covers Duckey (&quot;the extension&quot;) for Chrome, Edge and Firefox. The extension is an unofficial, community-developed client for <a href="https://ente.io/auth">Ente Auth</a>. It is not run by Ente Technologies, Inc.</p>
+<h2>Summary</h2>
+<ul>
+<li>The extension does <strong>not</strong> collect analytics or telemetry, and it does not track you.</li>
+<li>The extension does <strong>not</strong> sell or share your data with anyone.</li>
+<li>The only server the extension talks to is the Ente server you sign in to. By default that is <code>api.ente.io</code>. For passkey sign-in, it opens the Ente Accounts site your server specifies (<code>accounts.ente.com</code>, or <code>accounts.ente.io</code> for older passkeys). If you set a self-hosted server, it talks to that one instead.</li>
+<li>Your 2FA secrets are end-to-end encrypted. They are decrypted only on your device.</li>
+</ul>
+<h2>Data the extension handles</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Why</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Email address</td>
+<td>To sign in to your Ente account</td>
+<td>Sent to your Ente server; stored in the browser&#39;s extension storage</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>To derive your keys and sign in using SRP</td>
+<td>Never stored or sent. Only a derived verifier proof goes to the server</td>
+</tr>
+<tr>
+<td>Authentication token</td>
+<td>To keep you signed in</td>
+<td>Sent to your Ente server; stored in extension storage</td>
+</tr>
+<tr>
+<td>Encryption keys and key attributes</td>
+<td>To decrypt your vault</td>
+<td>Stored only in extension storage. See &quot;Local storage&quot; below</td>
+</tr>
+<tr>
+<td>2FA codes and secrets</td>
+<td>To show and fill codes</td>
+<td>Downloaded encrypted from your Ente server, decrypted on your device, and cached in session storage</td>
+</tr>
+<tr>
+<td>Codes you create or edit</td>
+<td>To sync your vault</td>
+<td>Encrypted on your device before upload to your Ente server</td>
+</tr>
+<tr>
+<td>Settings and custom domain mappings</td>
+<td>To configure the extension</td>
+<td>Stored only in extension storage</td>
+</tr>
+<tr>
+<td>Web page content (current tab)</td>
+<td>To find 2FA input fields and suggest the right code for the site</td>
+<td>Read in the page only; never sent anywhere</td>
+</tr>
+<tr>
+<td>6–8 digit values you type or paste into page fields</td>
+<td>Only with &quot;Suggest reporting detection problems&quot; on (the default): to notice when you entered one of your codes in a field Duckey missed, and offer to report it</td>
+<td>Compared with your codes inside the extension, then discarded; never stored or sent anywhere. A report is only filed if you choose to, and it never includes the value</td>
+</tr>
+<tr>
+<td>Sites where Duckey offered a report, and your answer</td>
+<td>So it doesn&#39;t ask again too soon, or ever on sites you report or say not to ask about</td>
+<td>Stored only in extension storage. Cleared on logout, or with Reset in Settings</td>
+</tr>
+<tr>
+<td>Screenshot of the visible tab</td>
+<td>Only when you click &quot;Scan QR code&quot;, to read the QR code</td>
+<td>Processed in the browser and then discarded; never sent anywhere</td>
+</tr>
+</tbody></table></div>
+<h2>Local storage</h2>
+<p>The extension uses the browser&#39;s extension storage (<code>storage.local</code> and <code>storage.session</code>):</p>
+<ul>
+<li>If the vault timeout is anything other than &quot;never&quot;, the decrypted master key is kept only in session storage, and is cleared on lock or when the browser restarts.</li>
+<li>If you set the vault timeout to &quot;never&quot;, the master key stays in local extension storage so the vault stays unlocked across restarts. Anyone with access to your browser profile could read it then.</li>
+<li>If you set a PIN, the master key is stored encrypted with a key derived from that PIN.</li>
+<li>If you turn on Windows Hello / Touch ID unlock, the master key is stored encrypted with a key derived from a secret that only your device&#39;s authenticator produces after verifying you (the WebAuthn PRF extension). The secret never leaves your device and is not sent to Ente or anyone else.</li>
+</ul>
+<p>Logging out clears all of the extension&#39;s stored data.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Access to all websites (<code>&lt;all_urls&gt;</code>)</strong>: To detect 2FA fields and fill codes on any site you sign in to, and to reach self-hosted Ente servers at any address.</li>
+<li><strong>activeTab</strong>: To read the current tab&#39;s address for code suggestions, and to capture it for QR scanning.</li>
+<li><strong>storage</strong>: To store the data described above.</li>
+<li><strong>alarms</strong>: To sync your vault on a schedule.</li>
+<li><strong>idle</strong>: To lock the vault when your computer is idle, if you choose that setting.</li>
+</ul>
+<h2>Third parties</h2>
+<p>The extension does not include any third-party analytics, advertising or tracking code. Your use of the Ente service is covered by <a href="https://ente.io/privacy">Ente&#39;s privacy policy</a>.</p>
+<h2>Changes</h2>
+<p>Changes to this policy are published in this file in the <a href="https://github.com/aheimowitz/duckey/blob/master/PRIVACY.md">project repository</a>.</p>
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/aheimowitz/duckey/issues">https://github.com/aheimowitz/duckey/issues</a>.</p>
+</main>
+
+<footer class="wrap site-footer">
+  <p>Unofficial, community-built. Not affiliated with Ente. Requires an Ente Auth account.</p>
+  <nav aria-label="Footer">
+    <a href="/privacy/">Privacy policy</a>
+    <a href="/github">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

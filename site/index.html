@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duckey: 2FA autofill for Ente Auth</title>
+<meta name="description" content="Duckey is a free, open-source browser extension that fills 2FA codes from your Ente Auth vault in one click. For Chrome, Edge and Firefox.">
+<link rel="canonical" href="https://duckey.app/">
+<meta name="theme-color" content="#0F7A68">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Duckey">
+<meta property="og:title" content="Duckey: 2FA autofill for Ente Auth">
+<meta property="og:description" content="Fill 2FA codes from your Ente Auth vault in one click. Free and open source.">
+<meta property="og:url" content="https://duckey.app/">
+<meta property="og:image" content="https://duckey.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duckey","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Browser extension that fills 2FA codes from your Ente Auth vault.","url":"https://duckey.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-header">
+  <a class="brand" href="/" aria-label="Duckey home">
+    <img src="/assets/logo.svg" width="36" height="36" alt="">
+    Duckey
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="hide-sm" href="#features">Features</a>
+    <a class="hide-sm" href="#privacy">Privacy</a>
+    <a class="hide-sm" href="/github">GitHub</a>
+    <a class="btn-pill" href="#get">Add to browser</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="pill">Free and open source · for Ente Auth users</p>
+    <h1>Your 2FA codes, <em>one click</em> away.</h1>
+    <p class="lead">Duckey finds the code field on the page and fills the right code from your Ente Auth vault. No more reaching for your phone.</p>
+    <div class="btn-row" id="get">
+      <a class="btn btn-primary" href="/chrome">Add to Chrome</a>
+      <a class="btn" href="/firefox">Firefox</a>
+      <a class="btn" href="/edge">Edge</a>
+    </div>
+    <div class="shot">
+      <img src="/assets/autofill.png" width="720" height="640" alt="Duckey suggesting a 2FA code for Pixelforge on a two-step verification page">
+    </div>
+  </section>
+
+  <section class="wrap section" id="features">
+    <h2>Everything a duck needs</h2>
+    <p class="section-intro">Small extension, sharp features. Built around how 2FA prompts really look on the web.</p>
+    <div class="features">
+      <article class="card">
+        <div class="icon warm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Autofill that gets it</h3>
+        <p>Finds code fields, even the split one-box-per-digit kind, and fills the right code in one click.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Smart matching</h3>
+        <p>Suggests codes for the site you are on, with custom domain mappings when matching misses.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 20h1M17 20h1M20 17h1"/></svg></div>
+        <h3>Scan to add</h3>
+        <p>Add a new code by scanning the QR code right on the page. Edit, tag and pin from the toolbar.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Locks itself</h3>
+        <p>Vault timeout, PIN and biometric unlock with Windows Hello or Touch ID.</p>
+      </article>
+      <article class="card">
+        <div class="icon warm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></div>
+        <h3>Your colors</h3>
+        <p>Light, dark or system. Duckey green, Ente purple, or any accent you like.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>Self-host friendly</h3>
+        <p>Point Duckey at your own Ente server. Passkeys work through Ente Accounts.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <div class="band-text">
+        <h2>Your whole vault, in the toolbar.</h2>
+        <p>Search, copy, add and organize codes without leaving the tab. Everything syncs with your Ente Auth account.</p>
+        <ul>
+          <li>Tags and pins to keep things tidy</li>
+          <li>Copy any code with one click</li>
+          <li>Same vault as your phone</li>
+        </ul>
+      </div>
+      <div class="band-shot">
+        <img src="/assets/popup.png" width="720" height="640" loading="lazy" alt="The Duckey toolbar popup listing 2FA codes">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="privacy">
+    <h2 class="center">Private by design</h2>
+    <div class="pillars">
+      <div>
+        <h3>End-to-end encrypted</h3>
+        <p>Your secrets sync encrypted and are decrypted only on your device.</p>
+      </div>
+      <div>
+        <h3>Open source</h3>
+        <p>Every line is on <a href="/github">GitHub</a>. Read it, build it, or send a fix.</p>
+      </div>
+      <div>
+        <h3>No tracking</h3>
+        <p>No analytics, no ads. Duckey only talks to your Ente server. <a href="/privacy/">Privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2>Stop squinting at your phone.</h2>
+      <p>Free on Chrome, Edge and Firefox.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/chrome">Add to Chrome</a>
+        <a class="btn" href="/firefox">Firefox</a>
+        <a class="btn" href="/edge">Edge</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p>Unofficial, community-built. Not affiliated with Ente. Requires an Ente Auth account.</p>
+  <nav aria-label="Footer">
+    <a href="/privacy/">Privacy policy</a>
+    <a href="/github">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
